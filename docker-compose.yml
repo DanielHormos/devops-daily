@@ -1,0 +1,24 @@
+services:
+  # 1) Din Flask-app – byggs från Dockerfile i samma mapp
+  app:
+    build: .
+    ports:
+      - "5000:5000"        # <värdport>:<containerport>
+
+  # 2) Prometheus – samlar in mätvärden (scrape)
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      # Läser in vår egen config nedan istället för standardconfigen
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+  # 3) Grafana – visualiserar mätvärdena i dashboards
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin

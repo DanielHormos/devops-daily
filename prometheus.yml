@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s        # Hur ofta Prometheus hämtar mätvärden
+
+scrape_configs:
+  # Prometheus mäter sig själv (bra för att se att det funkar)
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Din app. Prometheus når den på tjänstnamnet "app" i compose-nätverket.
+  # OBS: /metrics-endpointen finns inte i appen än (kommer runt dag 26),
+  # så denna target visas som "DOWN" tills dess – det är helt normalt nu.
+  - job_name: "devops-daily-app"
+    static_configs:
+      - targets: ["app:5000"]
