@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Hej Daniel! Din devops-daily-app lever. 🚀"
+    return "Hej Daniel! Dag 2 klar – nu behärskar du branches och pull requests. 🌱"
 
 
 @app.route("/health")
