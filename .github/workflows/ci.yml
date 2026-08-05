@@ -1,0 +1,34 @@
+# Namnet som visas i "Actions"-fliken på GitHub
+name: CI
+
+# on = NÄR ska workflowen köra?
+on:
+  push:                 # vid varje push...
+    branches: [ main ]  # ...till main-branchen
+  pull_request:         # och vid varje pull request mot...
+    branches: [ main ]  # ...main
+
+# jobs = VILKA jobb ska köras? (ett jobb = en egen maskin)
+jobs:
+  test:                         # jobbets id (heter "test")
+    runs-on: ubuntu-latest      # kör på en färsk Ubuntu-maskin i molnet
+
+    # steps = STEGEN som körs i tur och ordning i jobbet
+    steps:
+      # 1) Hämta ut koden från repot till maskinen
+      - name: Checka ut koden
+        uses: actions/checkout@v4
+
+      # 2) Installera Python
+      - name: Sätt upp Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3) Installera appens beroenden
+      - name: Installera beroenden
+        run: pip install -r requirements.txt
+
+      # 4) Kör testerna – om något test failar blir hela jobbet rött
+      - name: Kör pytest
+        run: pytest
